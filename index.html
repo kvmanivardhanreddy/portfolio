@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manivardhan Reddy | Portfolio</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-black: #050505;
+            --card-gray: #0f0f0f;
+            --text-white: #ffffff;
+            --text-dim: #888888;
+            --accent-border: #222222;
+            --transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            --glow: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: var(--bg-black);
+            color: var(--text-white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- Custom Scrollbar --- */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: var(--bg-black); }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+
+        /* --- Navigation --- */
+        nav {
+            position: fixed;
+            width: 100%;
+            padding: 30px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        nav.scrolled {
+            padding: 15px 8%;
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--accent-border);
+        }
+
+        .logo a {
+            text-decoration: none;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        nav ul { display: flex; list-style: none; gap: 40px; }
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-dim);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: var(--transition);
+        }
+        nav ul li a:hover { color: white; }
+
+        /* --- Hero Section --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 10%;
+            background: radial-gradient(circle at 80% 20%, #111 0%, #050505 100%);
+        }
+
+        .hero-content { max-width: 900px; }
+
+        .subtitle {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        #typing-text {
+            font-size: clamp(40px, 8vw, 90px);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .cursor {
+            font-size: clamp(40px, 8vw, 90px);
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink { 50% { opacity: 0; } }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: var(--text-dim);
+            max-width: 500px;
+            margin-bottom: 40px;
+        }
+
+        /* --- Premium Button --- */
+        .btn {
+            display: inline-block;
+            padding: 18px 45px;
+            background: white;
+            color: black;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            border: 1px solid white;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255,255,255,0.1);
+        }
+
+        /* --- Sections General --- */
+        .section { padding: 150px 10%; border-bottom: 1px solid var(--accent-border); }
+        .section-title {
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 8px;
+            margin-bottom: 80px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .section-title::after {
+            content: "";
+            height: 1px;
+            width: 100px;
+            background: var(--accent-border);
+        }
+
+        /* --- About Section --- */
+        .about-text {
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-weight: 400;
+            max-width: 1000px;
+            color: #eee;
+        }
+        .about-text b { color: white; font-weight: 700; }
+
+        /* --- Skills Grid --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 2px;
+            background: var(--accent-border);
+            border: 1px solid var(--accent-border);
+        }
+
+        .skill-box {
+            background: var(--bg-black);
+            padding: 50px 20px;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .skill-box span {
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            font-weight: 600;
+            color: var(--text-dim);
+        }
+
+        .skill-box:hover { background: #111; }
+        .skill-box:hover span { color: white; }
+
+        /* --- Projects --- */
+        .project-card {
+            background: var(--card-gray);
+            border: 1px solid var(--accent-border);
+            padding: 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            background: #161616;
+            border-color: #444;
+            transform: scale(1.01);
+        }
+
+        .project-info h3 { font-size: 2.5rem; margin: 15px 0; }
+        .status {
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            color: #555;
+            font-weight: 800;
+        }
+
+        .project-arrow { font-size: 2rem; color: var(--text-dim); }
+
+        /* --- Contact --- */
+        .contact-container { text-align: center; }
+        .email-link {
+            font-size: clamp(1.5rem, 5vw, 4rem);
+            font-weight: 800;
+            text-decoration: none;
+            color: white;
+            display: block;
+            margin-bottom: 50px;
+            transition: var(--transition);
+        }
+        .email-link:hover { opacity: 0.5; }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+        }
+
+        .social-icons a {
+            color: var(--text-dim);
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+        .social-icons a:hover { color: white; transform: translateY(-5px); }
+
+        /* --- Footer --- */
+        footer {
+            padding: 50px 10%;
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            color: #444;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* --- Animations --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            .section { padding: 80px 5%; }
+            .project-card { flex-direction: column; align-items: flex-start; gap: 30px; padding: 40px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav id="navbar">
+    <h2 class="logo">
+        <a href="#home">MANI<span>.DEV</span></a>
+    </h2>
+    <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<section id="home" class="hero">
+    <div class="hero-content">
+        <span class="subtitle">B.Tech Student @ SCSVMV</span>
+        <h1><span id="typing-text"></span><span class="cursor">|</span></h1>
+        <p class="tagline">Engineering the future through Code & Intelligence. Focused on high-performance digital systems.</p>
+        <a href="#contact" class="btn">START A PROJECT</a>
+    </div>
+</section>
+
+<section id="about" class="section reveal">
+    <h2 class="section-title">01. About</h2>
+    <div class="content-wrapper">
+        <p class="about-text">
+            Currently pursuing B.Tech Second Year at <b>SCSVMV</b>. I bridge the gap between <b>Artificial Intelligence</b> and <b>Web Development</b> to build minimalist, high-performance experiences.
+        </p>
+    </div>
+</section>
+
+<section id="skills" class="section reveal">
+    <h2 class="section-title">02. Arsenal</h2>
+    <div class="skills-grid">
+        <div class="skill-box"><span>PYTHON</span></div>
+        <div class="skill-box"><span>C++ / C</span></div>
+        <div class="skill-box"><span>HTML5 / CSS3</span></div>
+        <div class="skill-box"><span>JAVASCRIPT</span></div>
+        <div class="skill-box"><span>AI MODELS</span></div>
+        <div class="skill-box"><span>UI DESIGN</span></div>
+    </div>
+</section>
+
+<section id="projects" class="section reveal">
+    <h2 class="section-title">03. Projects</h2>
+    <div class="project-card">
+        <div class="project-info">
+            <span class="status">SYSTEM ARCHITECTURE</span>
+            <h3>Advanced AI Integration</h3>
+            <p class="tagline">A high-end web platform utilizing neural network APIs for real-time data processing and predictive analysis.</p>
+        </div>
+        <div class="project-arrow"><i class="fas fa-arrow-right"></i></div>
+    </div>
+</section>
+
+<section id="contact" class="section reveal">
+    <h2 class="section-title">04. Connect with me</h2>
+    <div class="contact-container">
+        <a href="mailto:manivardhanreddy028@gmail.com" class="email-link">Get in touch.</a>
+        <div class="social-icons">
+            <a href="https://instagram.com/mxnivxrdhxnreddy" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/918125760966" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            <a href="mailto:manivardhanreddy028@gmail.com"><i class="fas fa-envelope"></i></a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 MANIVARDHAN REDDY</p>
+    <p>DESIGNED FOR THE FUTURE</p>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    
+    // 1. Typing Animation
+    const typingElement = document.getElementById("typing-text");
+    const phrases = ["Manivardhan Reddy", "Web Developer", "AI Learner", "Programmer"];
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    let typeSpeed = 100;
+
+    function typeEffect() {
+        const currentPhrase = phrases[phraseIndex];
+        
+        if (isDeleting) {
+            typingElement.textContent = currentPhrase.substring(0, charIndex - 1);
+            charIndex--;
+            typeSpeed = 40;
+        } else {
+            typingElement.textContent = currentPhrase.substring(0, charIndex + 1);
+            charIndex++;
+            typeSpeed = 80;
+        }
+
+        if (!isDeleting && charIndex === currentPhrase.length) {
+            isDeleting = true;
+            typeSpeed = 2500;
+        } else if (isDeleting && charIndex === 0) {
+            isDeleting = false;
+            phraseIndex = (phraseIndex + 1) % phrases.length;
+            typeSpeed = 500;
+        }
+        setTimeout(typeEffect, typeSpeed);
+    }
+    typeEffect();
+
+    // 2. Navbar Scroll Logic
+    const navbar = document.getElementById("navbar");
+    window.addEventListener("scroll", () => {
+        if (window.scrollY > 100) {
+            navbar.classList.add("scrolled");
+        } else {
+            navbar.classList.remove("scrolled");
+        }
+    });
+
+    // 3. Reveal Logic
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("active");
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
+});
+</script>
+
+</body>
+</html> 
